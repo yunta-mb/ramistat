@@ -1,0 +1,10 @@
+**/.bundle
+**/vendor
+**/node_modules
+**/target
+*.sqlite
+pkg/
+ramistat.mjs
+ramistat.mjs.map
+ramistat.min.mjs
+ramistat.min.mjs.map

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en-US">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+	<title>Tests</title>
+	</head>
+	<body>
+		<script src="/navigation-browser.mjs" type="module"></script>
+		<script type="module">
+			import {start} from "/navigation-browser.mjs"
+			await start()
+		</script>
+		<h2>state</h2>
+		<div id="load">loading</div>
+		<div id="loaded-timestamp">never</div>
+		<div id="change-counter">never</div>
+		<pre id="state">?</pre>
+		<pre id="error" style="color:red;"></pre>
+		<pre id="scope-value-state">?</pre>
+		<h2>actions</h2>
+		<h4>no-op</h4> <ul id="no-op">    <li><a class="internal-href">-</a></li> <li><a class="external-href" data-hands-off>-</a></li> <li><a class="external-url" data-hands-off>-</a></li> <li><a class="internal-js">button</a></li> </ul>
+		<h4>append</h4> <ul id="append">  <li><a class="internal-href">-</a></li> <li><a class="external-href" data-hands-off>-</a></li> <li><a class="external-url" data-hands-off>-</a></li> <li><a class="internal-js">button</a></li> </ul>
+		<h4>remove</h4> <ul id="remove">  <li><a class="internal-href">-</a></li> <li><a class="external-href" data-hands-off>-</a></li> <li><a class="external-url" data-hands-off>-</a></li> <li><a class="internal-js">button</a></li> </ul>
+		<h4>too-long-for-href</h4> <ul id="too-long-for-href">  <li><a class="internal-href">-</a></li> <li><a class="external-href" data-hands-off>-</a></li> <li><a class="external-url" data-hands-off>-</a></li> <li><a class="internal-js">button</a></li> </ul>
+		<h4>append-private</h4> <ul id="append-private">  <li><a class="internal-href">-</a></li> <li><a class="external-href" data-hands-off>-</a></li> <li><a class="external-url" data-hands-off>-</a></li> <li><a class="internal-js">button</a></li> </ul>
+		<h4>remove-private</h4> <ul id="remove-private">  <li><a class="internal-href">-</a></li> <li><a class="external-href" data-hands-off>-</a></li> <li><a class="external-url" data-hands-off>-</a></li> <li><a class="internal-js">button</a></li> </ul>
+		<h4>append-scoped</h4> <ul id="append-scoped">  <li><a class="internal-href">-</a></li> <li><a class="external-href" data-hands-off>-</a></li> <li><a class="external-url" data-hands-off>-</a></li> <li><a class="internal-js">button</a></li> </ul>
+		<h4>append-exposed</h4> <ul id="append-exposed">  <li><a class="internal-href">-</a></li> <li><a class="external-href" data-hands-off>-</a></li> <li><a class="external-url" data-hands-off>-</a></li> <li><a class="internal-js">button</a></li> </ul>
+		<h4>append-delayed</h4> <ul id="append-delayed">  <li><a class="internal-href">-</a></li> <li><a class="external-href" data-hands-off>-</a></li> <li><a class="external-url" data-hands-off>-</a></li> <li><a class="internal-js">button</a></li> </ul>
+		<h4>append-squashed</h4> <ul id="append-squashed">  <li><a class="internal-href">-</a></li> <li><a class="external-href" data-hands-off>-</a></li> <li><a class="external-url" data-hands-off>-</a></li> <li><a class="internal-js">button</a></li> </ul>
+	</body>
+</html>

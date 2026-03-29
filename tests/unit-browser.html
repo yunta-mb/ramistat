@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-US">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>Tests</title>
+	</head>
+	<body>
+		<script src="assert.mjs" type="module"></script>
+		<script src="unit-browser-state.mjs" type="module"></script>
+		<script src="unit-browser-state_diff.mjs" type="module"></script>
+		<script src="unit-browser-state_url.mjs" type="module"></script>
+		<script src="unit-browser-state_registry.mjs" type="module"></script>
+		<script src="unit-browser-remote.mjs" type="module"></script>
+		<script>
+			function serialize_error(error) {
+				return JSON.stringify({stack: error.stack, message: error.message})
+			}
+			function run_tests_in_file(block) {
+				import(`./unit-browser-${block}.mjs`)
+					.then(async (mod) => { await mod.runTests() })
+					.catch((error)=>{
+						document.getElementById(block+"_result").textContent=serialize_error(error)
+						document.getElementById("final_result").textContent=serialize_error(error)
+						throw error
+					})
+			}
+			window.addEventListener('load', async function () {
+				await run_tests_in_file("state")
+				await run_tests_in_file("state_diff")
+				await run_tests_in_file("state_url")
+				await run_tests_in_file("state_registry")
+				await run_tests_in_file("remote")
+				document.getElementById("final_result").textContent="OK"
+			})
+		</script>
+		<ul>
+			<li>State: <div id="state_result">-</div></li>
+			<li>StateDiff: <div id="state_diff_result">-</div></li>
+			<li>StateUrl: <div id="state_url_result">-</div></li>
+			<li>StateRegistry: <div id="state_registry_result">-</div></li>
+			<li>RemoteState: <div id="remote_result">-</div></li>
+			<li>Summary: <div id="final_result">-</div></li>
+		</ul>
+	</body>
+</html>
