@@ -184,11 +184,12 @@ class HakubanObjectStateStreamMock {
 
 class HakubanStateMock {
 	constructor(value) {
-		this.value = value
+		this.value = new TextEncoder().encode(JSON.stringify(value))
+		this.format = ["JSON"]
 	}
 
-	json_deserialize() {
-		return { data: this.value }
+	get data() {
+		return this.value
 	}
 }
 
@@ -217,12 +218,12 @@ export async function runTests() {
 	for await (const _state of manager.states()) {
 		if (state.remote.a != undefined) break
 	}
-	assert_equal(0, 1, state.remote.a, {data:1})
+	assert_equal(0, 1, state.remote.a.data, 1)
 	stream.produce()
 	for await (const _state of manager.states()) {
 		if (state.remote.a.data == 2) break
 	}
-	assert_equal(0, 1, state.remote.a, {data:2})
+	assert_equal(0, 1, state.remote.a.data, 2)
 
 	state.observe((definer) => {
 		definer.observe("a", ["b"], "c")
@@ -237,8 +238,8 @@ export async function runTests() {
 	for await (const _state of manager.states()) {
 		if (state.scope("c").remote.x != undefined) break
 	}
-	assert_equal(0, 1, state.scope("c").remote.x, {data:1})
-	assert_equal(0, 1, state.remote.a, {data:2})
+	assert_equal(0, 1, state.scope("c").remote.x.data, 1)
+	assert_equal(0, 1, state.remote.a.data, 2)
 
 
 	state.observe((definer) => {
@@ -247,7 +248,7 @@ export async function runTests() {
 		)
 	})
 	assert_equal(0, 1, exchange.object_observe_contracts.length, 1)
-	assert_equal(0, 1, state.scope("c").remote.x, {data:1})
+	assert_equal(0, 1, state.scope("c").remote.x.data, 1)
 	stream.produce()
 	for await (const _state of manager.states()) {
 		if (state.remote.a == undefined) break
@@ -275,12 +276,13 @@ export async function runTests() {
 	for await (const _state of manager.states()) {
 		if (Object.keys(state.remote.a).length != 0) break
 	}
-	assert_equal(0, 1, state.remote.a, { 1: { data: 1} })
+	assert_equal(0, 1, Object.keys(state.remote.a), ["1"])
+	assert_equal(0, 1, state.remote.a["1"].data, 1)
 	stream.produce()
 	for await (const _state of manager.states()) {
 		if (state.remote.a[1].data == 2) break
 	}
-	assert_equal(0, 1, state.remote.a[1], {data:2})
+	assert_equal(0, 1, state.remote.a[1].data, 2)
 
 	stream.terminate()
 	for await (const _state of manager.states()) {
@@ -309,7 +311,7 @@ export async function runTests() {
 	for await (const _state of manager.states()) {
 		if (state.remote.a != undefined) break
 	}
-	assert_equal(0, 1, state.remote.a, {data:1})
+	assert_equal(0, 1, state.remote.a.data, 1)
 
 	console.groupEnd()
 

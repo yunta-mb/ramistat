@@ -3,7 +3,7 @@
   "license": "MIT",
   "keywords": ["middleware", "state-management", "mithril"],
   "author": "yunta <maciej.blomberg@mikoton.com>",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Middleware for web applications. Keeps app state in sync with URL, manages history, async orders, live data feeds.",
   "repository": {
     "type": "git",

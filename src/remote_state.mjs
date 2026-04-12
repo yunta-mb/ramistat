@@ -16,6 +16,20 @@ export class RemoteState {
 		this.#hakuban_exchange = hakuban_exchange
 	}
 
+	#deserialize_state(state) {
+		if (state.format.length == 0) return state
+		switch (state.format[state.format.length - 1]) {
+			case "base64":
+				return this.#deserialize_state({ data: Uint8Array.fromBase64(new TextDecoder().decode(state.data)), version: state.version, format: state.format.slice(0,-1), synchronized_us_ago:  state.synchronized_us_ago })
+			case "JSON":
+			case "application/json":
+				return { data: JSON.parse(new TextDecoder().decode(state.data)), version: state.version, format: state.format.slice(0,-1), synchronized_us_ago:  state.synchronized_us_ago }
+			case "image/jpeg":
+			case "image/avif":
+				return { data: URL.createObjectURL(new Blob([state.data], { type: state.format[0] })), version: state.version, format: state.format.slice(0,-1), synchronized_us_ago:  state.synchronized_us_ago }
+			default: throw `State has unknown format: ${state.format}`
+		}
+	}
 
 	#build_contract(key, proto_descriptor) {
 		if (proto_descriptor.tag != null) {
@@ -28,7 +42,7 @@ export class RemoteState {
 				await state_stream.for_each((state) => {
 					if (this.#contracts[key] != null && this.#contracts[key].proto_descriptor.json == proto_descriptor.json && this.#contracts[key].proto_descriptor.tags == proto_descriptor.tags) {
 						//TODO only assert if version is higher than already owned
-						this.#results[key][subkey] = state.json_deserialize()
+						this.#results[key][subkey] = this.#deserialize_state(state)
 						RemoteState.manager.state_changed()
 					}
 				})
@@ -43,7 +57,7 @@ export class RemoteState {
 				await state_stream.for_each((state) => {
 					if (this.#contracts[key] != null && this.#contracts[key].proto_descriptor.json == proto_descriptor.json && this.#contracts[key].proto_descriptor.tags == proto_descriptor.tags) {
 						//TODO only assert if version is higher than already owned
-						this.#results[key] = state.json_deserialize()
+						this.#results[key] = this.#deserialize_state(state)
 						RemoteState.manager.state_changed()
 					}
 				})
